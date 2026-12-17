@@ -9,7 +9,7 @@ use Throwable;
 
 require_once __DIR__ . '/../../bootstrap.php';
 
-$formats = new Formats([ // @phpstan-ignore-line
+$formats = new Formats([
 	'EUR' => static fn (Formats $formats): NumberFormatter => new NumberFormatter(decimals: 0, nbsp: false, unit: '€'),
 	'GBP' => new NumberFormatter(nbsp: false, unit: '£', mask: '⎵ 1'),
 ]);
