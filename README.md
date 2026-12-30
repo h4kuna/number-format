@@ -10,7 +10,7 @@ Part of the [h4kuna PHP libraries](https://github.com/h4kuna/library), see the o
 composer require h4kuna/number-format
 ```
 
-Requires PHP 8.0 and the `intl` extension.
+Requires PHP 8.3 and the `intl` extension.
 
 The library formats numbers as percents, currencies or numbers with a unit, formats dates and converts values between unit prefixes (kilo, mega, ...).
 
