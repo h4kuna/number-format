@@ -9,26 +9,29 @@ use h4kuna\Format\Utils\Space;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @phpstan-type TUnit array{number: string|int|float|null, decimals?: int, nbsp?: bool, emptyValue?: string, zeroIsEmpty?: bool, zeroClear?: ZeroClear, mask?: string, showUnitIfEmpty?: bool, unit?: string}
+ */
 final class NumberFormatTest extends TestCase
 {
 
 	/**
-	 * @return array<int, array<int, array<int|string, bool|float|int|string|null>|string>>
+	 * @return list<array{string, TUnit}>
 	 */
 	public static function provideUnit(): array
 	{
 		return [
 			[
 				'0,00',
-				[0],
+				['number' => 0],
 			],
 			[
 				'',
-				[null],
+				['number' => null],
 			],
 			[
 				'',
-				[''],
+				['number' => ''],
 			],
 			[
 				'kg1,00',
@@ -249,7 +252,7 @@ final class NumberFormatTest extends TestCase
 	}
 
 	/**
-	 * @param array<float|int|string|null> $input
+	 * @param TUnit $input
 	 */
 	#[DataProvider('provideUnit')]
 	public function testUnit(
@@ -288,11 +291,11 @@ final class NumberFormatTest extends TestCase
 			],
 			[
 				'1 240',
-				[1234, -1, ',', ' ', Round::create(Round::BY_CEIL)],
+				[1234, -1, ',', ' ', Round::BY_CEIL],
 			],
 			[
 				'1 230',
-				[1234, -1, ',', ' ', Round::create(Round::BY_FLOOR)],
+				[1234, -1, ',', ' ', Round::BY_FLOOR],
 			],
 			[
 				'1 240',
@@ -300,27 +303,27 @@ final class NumberFormatTest extends TestCase
 			],
 			[
 				'1 240',
-				[1235, -1, ',', ' ', Round::create(Round::BY_CEIL)],
+				[1235, -1, ',', ' ', Round::BY_CEIL],
 			],
 			[
 				'1 230',
-				[1235, -1, ',', ' ', Round::create(Round::BY_FLOOR)],
+				[1235, -1, ',', ' ', Round::BY_FLOOR],
 			],
 			[
 				'0,568',
-				[0.5678, 3, ',', ' ', Round::create(Round::BY_CEIL)],
+				[0.5678, 3, ',', ' ', Round::BY_CEIL],
 			],
 			[
 				'0,567',
-				[0.5678, 3, ',', ' ', Round::create(Round::BY_FLOOR)],
+				[0.5678, 3, ',', ' ', Round::BY_FLOOR],
 			],
 			[
 				'0,568',
-				[0.5671, 3, ',', ' ', Round::create(Round::BY_CEIL)],
+				[0.5671, 3, ',', ' ', Round::BY_CEIL],
 			],
 			[
 				'0,567',
-				[0.5671, 3, ',', ' ', Round::create(Round::BY_FLOOR)],
+				[0.5671, 3, ',', ' ', Round::BY_FLOOR],
 			],
 		];
 	}

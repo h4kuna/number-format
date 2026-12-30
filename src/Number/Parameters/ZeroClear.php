@@ -2,11 +2,11 @@
 
 namespace h4kuna\Format\Number\Parameters;
 
-final class ZeroClear
+enum ZeroClear
 {
 
-	public const NO = 0;
-	public const DECIMALS_EMPTY = 1;
-	public const DECIMALS = 2;
+	case NO;
+	case DECIMALS_EMPTY;
+	case DECIMALS;
 
 }

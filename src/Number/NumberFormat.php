@@ -2,22 +2,24 @@
 
 namespace h4kuna\Format\Number;
 
+use Closure;
 use h4kuna\Format\Number\Parameters\ZeroClear;
 use h4kuna\Format\Utils\Space;
 use function floor;
 use function is_numeric;
+use function max;
 use function number_format;
 use function rtrim;
 use function strtr;
 
 /**
- * @phpstan-type TRoundCallback callable(float, int): float
+ * @phpstan-type TRoundCallback Closure(float, int): float
  */
 final class NumberFormat
 {
 
 	/**
-	 * @param TRoundCallback|null $roundCallback
+	 * @param Round|TRoundCallback $round
 	 */
 	public static function unit(
 		string|int|float|null $number,
@@ -27,10 +29,10 @@ final class NumberFormat
 		bool $nbsp = true,
 		string $emptyValue = Space::AS_NULL, // must be a string, for immutable behavior of NumberFormat
 		bool $zeroIsEmpty = false,
-		int $zeroClear = ZeroClear::NO,
+		ZeroClear $zeroClear = ZeroClear::NO,
 		string $mask = '',
 		bool $showUnitIfEmpty = true,
-		?callable $roundCallback = null,
+		Round|Closure $round = Round::DEFAULT,
 		string $unit = '',
 	): string
 	{
@@ -41,7 +43,7 @@ final class NumberFormat
 		if ($isZero && ($isNumeric === false || $zeroIsEmpty === true)) {
 			$formatted = $emptyValue === Space::AS_NULL ? '' : $emptyValue;
 		} else {
-			$castNumber = ($roundCallback ?? Round::create())($castNumber, $decimals);
+			$castNumber = $round($castNumber, $decimals);
 			if (($zeroClear === ZeroClear::DECIMALS_EMPTY && $decimals > 0 && floor($castNumber) === $castNumber) || $decimals < 0) {
 				$decimals = 0;
 			}
@@ -62,27 +64,17 @@ final class NumberFormat
 	}
 
 	/**
-	 * @param TRoundCallback|null $roundCallback
+	 * @param Round|TRoundCallback $round
 	 */
 	public static function base(
 		float $number,
 		int $decimals = 2,
 		string $decimalPoint = ',',
 		string $thousandsSeparator = ' ',
-		?callable $roundCallback = null,
+		Round|Closure $round = Round::DEFAULT,
 	): string
 	{
-		$round = $decimals;
-		if ($decimals < 0) {
-			$decimals = 0;
-			$roundCallback ??= Round::create();
-		}
-
-		if ($roundCallback !== null) {
-			$number = ($roundCallback)($number, $round);
-		}
-
-		return number_format($number, $decimals, $decimalPoint, $thousandsSeparator);
+		return number_format($round($number, $decimals), max($decimals, 0), $decimalPoint, $thousandsSeparator);
 	}
 
 	private static function zeroClear(

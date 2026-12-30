@@ -16,7 +16,7 @@ final class RoundTest extends TestCase
 		int $precision,
 	): void
 	{
-		self::assertSame($expected, Round::create(Round::BY_CEIL)($number, $precision));
+		self::assertSame($expected, (Round::BY_CEIL)($number, $precision));
 	}
 
 	/**
@@ -46,7 +46,7 @@ final class RoundTest extends TestCase
 		int $precision,
 	): void
 	{
-		self::assertSame($expected, Round::create(Round::BY_FLOOR)($number, $precision));
+		self::assertSame($expected, (Round::BY_FLOOR)($number, $precision));
 	}
 
 	/**

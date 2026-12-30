@@ -2,12 +2,12 @@
 
 namespace h4kuna\Format\Number\Formatters;
 
+use Closure;
 use h4kuna\Format\Number\Formatter;
 use h4kuna\Format\Number\NumberFormat;
 use h4kuna\Format\Number\Parameters\ZeroClear;
 use h4kuna\Format\Number\Round;
 use h4kuna\Format\Utils\Space;
-use function is_int;
 use function str_contains;
 
 /**
@@ -15,11 +15,6 @@ use function str_contains;
  */
 class NumberFormatter implements Formatter
 {
-
-	/**
-	 * @var TRoundCallback
-	 */
-	public /* readonly callable */ $roundCallback;
 
 	public /* readonly */ string $thousandsSeparator;
 
@@ -30,23 +25,22 @@ class NumberFormatter implements Formatter
 
 	/**
 	 * @param string $mask - Mask must contains number 1 and character ⎵ for dynamic unit.
-	 * @param int|TRoundCallback|null $round
+	 * @param Round|TRoundCallback $round
 	 */
 	public function __construct(
 		public /* readonly */ int $decimals = 2,
 		public /* readonly */ string $decimalPoint = ',',
 		string $thousandsSeparator = ' ',
 		public /* readonly */ bool $nbsp = true,
-		public /* readonly */ int $zeroClear = ZeroClear::NO,
+		public /* readonly */ ZeroClear $zeroClear = ZeroClear::NO,
 		public /* readonly */ string $emptyValue = Space::AS_NULL,
 		public /* readonly */ bool $zeroIsEmpty = false,
 		public /* readonly */ string $unit = '',
 		public /* readonly */ bool $showUnitIfEmpty = true,
 		public /* readonly */ string $mask = '1 ⎵',
-		int|callable|null $round = null,
+		public /* readonly */ Round|Closure $round = Round::DEFAULT,
 	)
 	{
-		$this->roundCallback = $this->initRoundCallback($round);
 		$this->maskReplaced = $this->initMaskReplaced();
 		$this->unitReplaced = $this->replaceSpaces($this->unit);
 		$this->thousandsSeparator = $this->initThousandsSeparator($thousandsSeparator);
@@ -55,21 +49,6 @@ class NumberFormatter implements Formatter
 	public function __invoke(float|int|string|null $number): string
 	{
 		return $this->format($number);
-	}
-
-	/**
-	 * @param int|TRoundCallback|null $round
-	 * @return TRoundCallback
-	 */
-	private function initRoundCallback(int|callable|null $round): callable
-	{
-		if ($round === null || $round === Round::RESET) {
-			return Round::create();
-		} elseif (is_int($round)) {
-			return Round::create($round);
-		}
-
-		return $round;
 	}
 
 	private function initMaskReplaced(): string
@@ -100,18 +79,21 @@ class NumberFormatter implements Formatter
 		return $thousandsSeparator;
 	}
 
+	/**
+	 * @param Round|TRoundCallback|null $round
+	 */
 	public function modify(
 		?int $decimals = null,
 		?string $decimalPoint = null,
 		?string $thousandsSeparator = null,
 		?bool $nbsp = null,
-		?int $zeroClear = null,
+		?ZeroClear $zeroClear = null,
 		?string $emptyValue = null,
 		?bool $zeroIsEmpty = null,
 		?string $unit = null,
 		?bool $showUnitIfEmpty = null,
 		?string $mask = null,
-		int|callable|null $round = null,
+		Round|Closure|null $round = null,
 	): self
 	{
 		return new self(
@@ -125,7 +107,7 @@ class NumberFormatter implements Formatter
 			$unit ?? $this->unit,
 			$showUnitIfEmpty ?? $this->showUnitIfEmpty,
 			$mask ?? $this->mask,
-			$round ?? $this->roundCallback,
+			$round ?? $this->round,
 		);
 	}
 
@@ -142,7 +124,7 @@ class NumberFormatter implements Formatter
 			$this->zeroClear,
 			$this->maskReplaced,
 			$this->showUnitIfEmpty,
-			$this->roundCallback,
+			$this->round,
 			$this->unitReplaced,
 		);
 	}
