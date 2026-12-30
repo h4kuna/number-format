@@ -24,7 +24,8 @@ final class UnitFormatTest extends TestCase
 	{
 		$unitFormat = new UnitFormat('g', new Unit());
 
-		self::assertSame(Space::nbsp('30 000 000,00'), $unitFormat->fromString('30M'));
+		self::assertSame(Space::nbsp('30 000 000,00 g'), $unitFormat->fromString('30M'));
+		self::assertSame(Space::nbsp('30 000,00 kg'), $unitFormat->fromString('30M', Unit::KILO));
 	}
 
 	public function testIntlFormatter(): void
@@ -33,7 +34,7 @@ final class UnitFormatTest extends TestCase
 		$unitFormat = new UnitFormat('g', new Unit(), $intlFormatter);
 
 		self::assertSame(Space::nbsp('1,024 kg'), $unitFormat->convert(1024));
-		self::assertSame(Space::nbsp('30 000 000'), $unitFormat->fromString('30M'));
+		self::assertSame(Space::nbsp('30 000 000 g'), $unitFormat->fromString('30M'));
 	}
 
 }

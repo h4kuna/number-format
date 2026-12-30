@@ -4,6 +4,7 @@ namespace h4kuna\Format\Number\Units;
 
 use h4kuna\Format\Number\Formats;
 use h4kuna\Format\Number\Formatter;
+use h4kuna\Format\Number\UnitValue;
 
 class UnitFormat
 {
@@ -47,15 +48,12 @@ class UnitFormat
 	{
 		$unitValue = $this->unit->convertFrom($number, $unitFrom, $unitTo);
 
-		return $this->format($unitValue->value, $unitValue->unit . $this->symbol);
+		return $this->format($unitValue);
 	}
 
-	private function format(
-		float $value,
-		string $unit,
-	): string
+	private function format(UnitValue $unitValue): string
 	{
-		return $this->formats->get($unit)->format($value);
+		return $this->formats->get($unitValue->unit . $this->symbol)->format($unitValue->value);
 	}
 
 	public function fromString(
@@ -65,7 +63,7 @@ class UnitFormat
 	{
 		$unitValue = $this->unit->fromString($value, $unitTo);
 
-		return $this->format($unitValue->value, $unitValue->unit);
+		return $this->format($unitValue);
 	}
 
 	private static function createFormats(): Formats

@@ -22,7 +22,7 @@ final class ByteFormatTest extends TestCase
 	{
 		$byteFormat = new ByteFormat(new NumberFormatter(0));
 
-		self::assertSame(Space::nbsp('31 457 280'), $byteFormat->fromString('30M'));
+		self::assertSame(Space::nbsp('31 457 280 B'), $byteFormat->fromString('30M'));
 	}
 
 }
