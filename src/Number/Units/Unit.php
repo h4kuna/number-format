@@ -13,35 +13,63 @@ use function strtr;
 class Unit
 {
 
-	/** @var array<string, string> */
+	/**
+	 * @var array<string, string>
+	 */
 	private const REPLACE = [' ' => '', ',' => '.', '+' => ''];
 
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const PETA = 'P';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const TERA = 'T';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const GIGA = 'G';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const MEGA = 'M';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const KILO = 'k';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const BASE = '';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const DECI = 'd';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const CENTI = 'c';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const MILI = 'm';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const MICRO = 'µ';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const NANO = 'n';
-	/** @var string */
+	/**
+	 * @var string
+	 */
 	public const PICO = 'p';
 
-	/** @var non-empty-array<string, int> */
+	/**
+	 * @var non-empty-array<string, int>
+	 */
 	public const UNITS = [
 		self::PICO => -12,
 		self::NANO => -9,
