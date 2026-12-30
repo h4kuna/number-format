@@ -150,6 +150,10 @@ final class UnitTest extends TestCase
 		$unitValue = $unit->fromString(',12M');
 		Assert::same(120_000.0, $unitValue->value);
 
+		$unitValue = $unit->fromString('5µ', Unit::MICRO);
+		Assert::same(5.0, $unitValue->value);
+		Assert::same(Unit::MICRO, $unitValue->unit);
+
 		$unitValue = $unit->fromString('1 000 M');
 		Assert::same(1_000_000_000.0, $unitValue->value);
 

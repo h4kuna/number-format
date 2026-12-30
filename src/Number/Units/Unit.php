@@ -189,7 +189,7 @@ class Unit
 		string $unitTo = self::BASE,
 	): UnitValue
 	{
-		$result = preg_match('/^(?P<number>-?\d*(?:\.(?:\d*)?)?)(?P<unit>[a-z]+)$/i', self::prepareNumber($value), $find);
+		$result = preg_match('/^(?P<number>-?\d*(?:\.(?:\d*)?)?)(?P<unit>[a-zµ]+)$/iu', self::prepareNumber($value), $find);
 		if ($result === false || isset($find['number']) === false || $find['number'] === '') {
 			throw new InvalidArgumentException('Bad string, must be number and unit. Example "128M". Your: ' . $value);
 		}
