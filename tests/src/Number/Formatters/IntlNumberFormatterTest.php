@@ -95,6 +95,21 @@ final class IntlNumberFormatterTest extends TestCase
 				0,
 			],
 			[
+				['zeroIsEmpty' => true, 'emptyValue' => '?'],
+				'0,5',
+				0.5,
+			],
+			[
+				['zeroIsEmpty' => true, 'emptyValue' => '?'],
+				'-0,5',
+				'-0.5',
+			],
+			[
+				['zeroIsEmpty' => true, 'emptyValue' => '?'],
+				'?',
+				'0.0',
+			],
+			[
 				['zeroIsEmpty' => false, 'emptyValue' => '?'],
 				'0',
 				0,

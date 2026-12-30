@@ -45,7 +45,7 @@ final class IntlNumberFormatter implements Formatter
 
 	public function format(string|int|float|null $number): string
 	{
-		if (is_numeric($number) === false || ($this->zeroIsEmpty && (int) $number === 0)) {
+		if (is_numeric($number) === false || ($this->zeroIsEmpty && (float) $number === 0.0)) {
 			return $this->emptyValue;
 		}
 
