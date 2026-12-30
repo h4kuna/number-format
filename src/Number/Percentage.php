@@ -36,14 +36,6 @@ class Percentage implements Stringable
 		return UtilsPercentage::with($number, $this->ratio);
 	}
 
-	/**
-	 * @deprecated use diff()
-	 */
-	public function withDiff(float $number): float
-	{
-		return UtilsPercentage::with($number, $this->smallRatio);
-	}
-
 	public function without(float $number): float
 	{
 		return UtilsPercentage::without($number, $this->ratio);

@@ -14,7 +14,6 @@ final class PercentageTest extends TestCase
 	{
 		$percentage = new Percentage(20, new NumberFormatter(nbsp: false, unit: '%'));
 		self::assertSame(120.0, $percentage->with(100));
-		self::assertSame(20.0, $percentage->withDiff(100));
 		self::assertSame(100.0, $percentage->without(120));
 		self::assertSame(20.0, $percentage->withoutDiff(120));
 		self::assertSame(96.0, $percentage->deduct(120));

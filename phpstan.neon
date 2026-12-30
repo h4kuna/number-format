@@ -15,9 +15,6 @@ parameters:
 			identifier: missingType.checkedException
 			path: tests/*
 			reportUnmatched: false
-		- # deprecated methods must stay tested until they are removed
-			identifier: method.deprecated
-			path: tests/*
 
 includes:
 	- vendor/phpstan/phpstan-phpunit/extension.neon
