@@ -3,6 +3,21 @@ parameters:
 	paths:
 		- src
 		- tests/src
+	exceptions:
+		check:
+			missingCheckedExceptionInThrows: true
+			tooWideThrowType: true
+		uncheckedExceptionClasses:
+			- LogicException
+	ignoreErrors:
+		- # @throws is not needed in tests
+			identifier: missingType.checkedException
+			path: tests/*
+			reportUnmatched: false
+		- # deprecated methods must stay tested until they are removed
+			identifier: method.deprecated
+			path: tests/*
 
 includes:
+	- vendor/phpstan/phpstan-deprecation-rules/rules.neon
 	- vendor/phpstan/phpstan-strict-rules/rules.neon
