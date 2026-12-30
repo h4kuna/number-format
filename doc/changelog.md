@@ -1,3 +1,14 @@
+## v6.0.11
+
+- fix `Round::BY_CEIL` and `Round::BY_FLOOR`, a float representation error moved the result, `1.1` was rounded up to `1.11` and `0.29` down to `0.28`
+- fix automatic unit for negative numbers in `Unit`, `-5000` is `-5 k`
+- fix parameter `$allowedUnits` in `Unit`, it always threw an exception
+- fix `Unit::fromString()` for the prefix `µ`
+- fix `zeroIsEmpty` in `IntlNumberFormatter`, numbers like `0.5` are not empty
+- fix unit with the digit 1 in `NumberFormatter`, for example `Kč/100 g`, `NumberFormat::unit()` has a new parameter `$unit` for the character `⎵` in the mask
+- fix `Date\Formats::setDefault()`, a formatter object was ignored
+- fix `UnitFormat` and `ByteFormat` with a formatter other than `NumberFormatter`, for example `IntlNumberFormatter`
+
 ## v6.0
 
 - global namespace `h4kuna\Number` renamed to `h4kuna\Format`
