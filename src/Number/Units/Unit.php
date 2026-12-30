@@ -74,8 +74,9 @@ class Unit
 	)
 	{
 		if ($allowedUnits === []) {
-			$this->allowedUnits = static::UNITS;
+			$allowedUnits = static::UNITS;
 		}
+		$this->allowedUnits = $allowedUnits;
 		$this->checkUnit($this->from);
 	}
 

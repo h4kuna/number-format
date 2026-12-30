@@ -56,6 +56,20 @@ final class UnitTest extends TestCase
 		Assert::exception(static fn () => $unit->convertFrom(0, 'foo'), InvalidArgumentException::class);
 	}
 
+	public function testAllowedUnits(): void
+	{
+		$allowedUnits = [Unit::BASE => 0, Unit::KILO => 3];
+		$unit = new Unit(Unit::BASE, $allowedUnits);
+		Assert::same($allowedUnits, $unit->getUnits());
+
+		$unitValue = $unit->convert(5_000_000.0);
+		Assert::same(5000.0, $unitValue->value);
+		Assert::same(Unit::KILO, $unitValue->unit);
+
+		Assert::exception(static fn () => $unit->convert(1.0, Unit::MEGA), InvalidArgumentException::class);
+		Assert::exception(static fn () => new Unit(Unit::MEGA, $allowedUnits), InvalidArgumentException::class);
+	}
+
 	public function testDiffBase(): void
 	{
 		$unit = new Unit(Unit::KILO);
