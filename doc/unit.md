@@ -80,4 +80,5 @@ $unitFormat = new Number\Units\ByteFormat($nff);
 
 $unitFormat->convert(968884224); // 924,00⎵MB
 $unitFormat->convert(1024); // 1,00⎵kB
+$unitFormat->fromString('30M'); // 31⎵457⎵280,00⎵B
 ```

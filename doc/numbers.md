@@ -26,7 +26,7 @@ The class wraps the PHP function `number_format` and extends its behavior.
 - unit ['']: Disabled by default, unit of the formatted number, $, €, kg etc.
 - showUnitIfEmpty [true]: Show the unit when the value is zero or empty, the unit must be defined.
 - mask ['1 ⎵']: Position of the number `1` and of the unit `⎵`, for example **1 €** or **$ 1**.
-- round [null]: Change the round function, use `Round::BY_CEIL` or `Round::BY_FLOOR`, see [Round](../src/Number/Round.php). Rounding is standard by default.
+- round [Round::DEFAULT]: Change the round function, use `Round::BY_CEIL`, `Round::BY_FLOOR` or your own `Closure(float $number, int $precision): float`, see [Round](../src/Number/Round.php).
 
 #### Examples
 

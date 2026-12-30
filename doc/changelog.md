@@ -1,3 +1,18 @@
+## v7.0
+
+See how to [upgrade](./upgrade.md#from-v6-to-v7).
+
+- **BC break** require PHP 8.3 and h4kuna/data-type 4
+- **BC break** `Round` and `ZeroClear` are enums, names of the cases are same like the constants before
+- **BC break** `Round::create()` and `Round::RESET` removed
+- **BC break** parameter `round` accepts only `Round` or `Closure`, in `NumberFormat::unit()` and `NumberFormat::base()` it was renamed from `roundCallback`
+- **BC break** `NumberFormatter` is final and its property `roundCallback` was renamed to `round`
+- **BC break** all properties are readonly
+- **BC break** constants have types, a child of `Unit` must define `public const array UNITS`
+- **BC break** `UnitFormat::fromString()` returns the number with the symbol, `30M` is `31 457 280,00 B`
+- **BC break** removed deprecated `Percentage::withDiff()` and unused `InvalidStateException`
+- `Number\Formats` is a collection of `Formatter` for static analysis, it was `NumberFormatter`
+
 ## v6.0.11
 
 - fix `Round::BY_CEIL` and `Round::BY_FLOOR`, a float representation error moved the result, `1.1` was rounded up to `1.11` and `0.29` down to `0.28`

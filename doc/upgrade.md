@@ -1,3 +1,18 @@
+## From v6 to v7
+
+- PHP 8.3 is required
+- `Round::BY_CEIL`, `Round::BY_FLOOR`, `ZeroClear::NO`, `ZeroClear::DECIMALS_EMPTY` and `ZeroClear::DECIMALS` keep their names, only integers like `zeroClear: 2` must be replaced by the enum
+- `Round::create(Round::BY_CEIL)` -> `Round::BY_CEIL`, the enum is callable
+- `Round::RESET` -> `Round::DEFAULT`
+- a callable in the parameter `round` must be `Closure`, `round: 'myRound'` -> `round: myRound(...)`
+- `NumberFormat::unit(roundCallback: ...)` -> `NumberFormat::unit(round: ...)`, same for `NumberFormat::base()`
+- `$formatter->roundCallback` -> `$formatter->round`
+- `NumberFormatter` is final, implement the interface [Formatter](./../src/Number/Formatter.php) instead of extending
+- properties are readonly, use the method `modify()`
+- if you extend `Unit`, add the type to the constant, `public const array UNITS`
+- `UnitFormat::fromString()` adds the symbol to the result, use `Unit::fromString()` if you need only the number
+- `Percentage::withDiff()` -> `Percentage::diff()`
+
 ## From v3.0 to v6.0
 
 By statistic the version 3 is most used. I describe upgrade from v3.0 to v6.0.
