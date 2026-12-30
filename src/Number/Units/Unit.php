@@ -4,6 +4,7 @@ namespace h4kuna\Format\Number\Units;
 
 use h4kuna\Format\Exceptions\InvalidArgumentException;
 use h4kuna\Format\Number\UnitValue;
+use function abs;
 use function pow;
 use function preg_match;
 use function sprintf;
@@ -160,7 +161,7 @@ class Unit
 				$temp = $this->convertUnit($number, $this->allowedUnits[$unitFrom], $index);
 			}
 
-			if ($temp < 1.0) {
+			if (abs($temp) < 1.0) {
 				if ($result === []) {
 					$result = [$temp, $unit];
 				}

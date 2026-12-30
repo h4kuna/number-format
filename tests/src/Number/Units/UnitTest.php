@@ -93,6 +93,18 @@ final class UnitTest extends TestCase
 		Assert::same($unit::PICO, $unitValue->unit);
 	}
 
+	public function testConvertAutoNegative(): void
+	{
+		$unit = new Unit();
+		$unitValue = $unit->convert(-5000.0);
+		Assert::same(-5.0, $unitValue->value);
+		Assert::same($unit::KILO, $unitValue->unit);
+
+		$unitValue = $unit->convert(-10.0);
+		Assert::same(-10.0, $unitValue->value);
+		Assert::same($unit::BASE, $unitValue->unit);
+	}
+
 	public function testFromString(): void
 	{
 		$unit = new Unit();
