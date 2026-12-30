@@ -6,7 +6,7 @@ use DateTimeInterface;
 use h4kuna\Format\Date\Formatter;
 use h4kuna\Format\Utils\Space;
 
-final class DateTimeFormatter implements Formatter
+final readonly class DateTimeFormatter implements Formatter
 {
 
 	private string $emptyValueSpace;
@@ -20,7 +20,8 @@ final class DateTimeFormatter implements Formatter
 		public string $emptyValue = '',
 	)
 	{
-		$this->initSpace();
+		$this->emptyValueSpace = $this->replaceSpaces($this->emptyValue);
+		$this->formatSpace = $this->replaceSpaces($this->format);
 	}
 
 	public function __invoke(?DateTimeInterface $dateTime): string
@@ -28,10 +29,13 @@ final class DateTimeFormatter implements Formatter
 		return $this->format($dateTime);
 	}
 
-	private function initSpace(): void
+	private function replaceSpaces(string $value): string
 	{
-		$this->emptyValueSpace = $this->nbsp ? Space::nbsp($this->emptyValue) : $this->emptyValue;
-		$this->formatSpace = $this->nbsp ? Space::nbsp($this->format) : $this->format;
+		if ($this->nbsp) {
+			return Space::nbsp($value);
+		}
+
+		return $value;
 	}
 
 	public function modify(
@@ -39,12 +43,7 @@ final class DateTimeFormatter implements Formatter
 		?string $emptyValue = null,
 	): self
 	{
-		$that = clone $this;
-		$that->nbsp = $nbsp ?? $that->nbsp;
-		$that->emptyValue = $emptyValue ?? $that->emptyValue;
-		$that->initSpace();
-
-		return $that;
+		return new self($this->format, $nbsp ?? $this->nbsp, $emptyValue ?? $this->emptyValue);
 	}
 
 	public function format(?DateTimeInterface $dateTime): string

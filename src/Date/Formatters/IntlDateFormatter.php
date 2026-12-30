@@ -9,7 +9,7 @@ use IntlDateFormatter as PhpIntlDateFormatter;
 use function assert;
 use function is_string;
 
-final class IntlDateFormatter implements Formatter
+final readonly class IntlDateFormatter implements Formatter
 {
 
 	private string $emptyValueSpace;
@@ -21,7 +21,7 @@ final class IntlDateFormatter implements Formatter
 		public string $emptyValue = '',
 	)
 	{
-		$this->initSpace();
+		$this->emptyValueSpace = $this->replaceSpaces($this->emptyValue);
 	}
 
 	public function __invoke(?DateTimeInterface $dateTime): string
@@ -29,9 +29,13 @@ final class IntlDateFormatter implements Formatter
 		return $this->format($dateTime);
 	}
 
-	private function initSpace(): void
+	private function replaceSpaces(string $value): string
 	{
-		$this->emptyValueSpace = $this->nbsp ? Space::nbsp($this->emptyValue) : $this->emptyValue;
+		if ($this->nbsp) {
+			return Space::nbsp($value);
+		}
+
+		return $value;
 	}
 
 	public function modify(
@@ -39,19 +43,19 @@ final class IntlDateFormatter implements Formatter
 		?string $emptyValue = null,
 	): self
 	{
-		return new static($this->formatter, $nbsp ?? $this->nbsp, $emptyValue ?? $this->emptyValue);
+		return new self($this->formatter, $nbsp ?? $this->nbsp, $emptyValue ?? $this->emptyValue);
 	}
 
 	public function format(?DateTimeInterface $dateTime): string
 	{
 		if ($dateTime === null) {
-			$result = $this->emptyValueSpace;
-		} else {
-			$result = $this->formatter->format($dateTime);
-			assert(is_string($result));
+			return $this->emptyValueSpace;
 		}
 
-		return $this->nbsp ? Space::nbsp($result) : $result;
+		$result = $this->formatter->format($dateTime);
+		assert(is_string($result));
+
+		return $this->replaceSpaces($result);
 	}
 
 }

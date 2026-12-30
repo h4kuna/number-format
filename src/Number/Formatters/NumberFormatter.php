@@ -13,14 +13,14 @@ use function str_contains;
 /**
  * @phpstan-import-type TRoundCallback from NumberFormat
  */
-class NumberFormatter implements Formatter
+final readonly class NumberFormatter implements Formatter
 {
 
-	public /* readonly */ string $thousandsSeparator;
+	public string $thousandsSeparator;
 
-	private /* readonly */ string $maskReplaced;
+	private string $maskReplaced;
 
-	private /* readonly */ string $unitReplaced;
+	private string $unitReplaced;
 
 
 	/**
@@ -28,17 +28,17 @@ class NumberFormatter implements Formatter
 	 * @param Round|TRoundCallback $round
 	 */
 	public function __construct(
-		public /* readonly */ int $decimals = 2,
-		public /* readonly */ string $decimalPoint = ',',
+		public int $decimals = 2,
+		public string $decimalPoint = ',',
 		string $thousandsSeparator = ' ',
-		public /* readonly */ bool $nbsp = true,
-		public /* readonly */ ZeroClear $zeroClear = ZeroClear::NO,
-		public /* readonly */ string $emptyValue = Space::AS_NULL,
-		public /* readonly */ bool $zeroIsEmpty = false,
-		public /* readonly */ string $unit = '',
-		public /* readonly */ bool $showUnitIfEmpty = true,
-		public /* readonly */ string $mask = '1 ⎵',
-		public /* readonly */ Round|Closure $round = Round::DEFAULT,
+		public bool $nbsp = true,
+		public ZeroClear $zeroClear = ZeroClear::NO,
+		public string $emptyValue = Space::AS_NULL,
+		public bool $zeroIsEmpty = false,
+		public string $unit = '',
+		public bool $showUnitIfEmpty = true,
+		public string $mask = '1 ⎵',
+		public Round|Closure $round = Round::DEFAULT,
 	)
 	{
 		$this->maskReplaced = $this->initMaskReplaced();

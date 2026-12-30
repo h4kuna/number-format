@@ -5,25 +5,19 @@ namespace h4kuna\Format\Number;
 use h4kuna\Format\Utils\Percentage as UtilsPercentage;
 use Stringable;
 
-/**
- * properties become readonly
- */
 class Percentage implements Stringable
 {
 
-	public float $ratio;
+	public readonly float $ratio;
 
-	public float $smallRatio;
-
-	public float $percentage;
+	public readonly float $smallRatio;
 
 
 	final public function __construct(
-		float|int $percentage,
-		public ?Formatter $format = null,
+		public readonly float $percentage,
+		public readonly ?Formatter $format = null,
 	)
 	{
-		$this->percentage = (float) $percentage;
 		$this->smallRatio = UtilsPercentage::smallRatio($this->percentage);
 		$this->ratio = UtilsPercentage::ratio($this->smallRatio);
 	}

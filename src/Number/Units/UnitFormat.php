@@ -8,12 +8,12 @@ use h4kuna\Format\Number\Formatter;
 class UnitFormat
 {
 
-	private Formats $formats;
+	private readonly Formats $formats;
 
 
 	public function __construct(
-		private string $symbol,
-		private Unit $unit,
+		private readonly string $symbol,
+		private readonly Unit $unit,
 		Formats|Formatter|null $formats = null,
 	)
 	{

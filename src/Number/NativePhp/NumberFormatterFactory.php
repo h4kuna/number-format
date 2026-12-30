@@ -5,7 +5,7 @@ namespace h4kuna\Format\Number\NativePhp;
 use Locale;
 use function is_int;
 
-final class NumberFormatterFactory
+final readonly class NumberFormatterFactory
 {
 
 	private string $locale;

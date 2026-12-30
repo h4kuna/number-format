@@ -14,16 +14,18 @@ use function is_string;
  *  - zeroClear: ZeroClear::DECIMALS
  *  - nbsp: true
  */
-final class IntlNumberFormatter implements Formatter
+final readonly class IntlNumberFormatter implements Formatter
 {
+
+	public string $emptyValue;
 
 	public function __construct(
 		private NumberFormatter $formatter,
-		public string $emptyValue = '',
+		string $emptyValue = '',
 		public bool $zeroIsEmpty = false,
 	)
 	{
-		$this->emptyValue = Space::nbsp($this->emptyValue);
+		$this->emptyValue = Space::nbsp($emptyValue);
 	}
 
 	public function __invoke(float|int|string|null $number): string
@@ -36,7 +38,7 @@ final class IntlNumberFormatter implements Formatter
 		?bool $zeroIsEmpty = null,
 	): self
 	{
-		return new static(
+		return new self(
 			$this->formatter,
 			$emptyValue ?? $this->emptyValue,
 			$zeroIsEmpty ?? $this->zeroIsEmpty,

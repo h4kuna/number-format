@@ -7,12 +7,12 @@ use Stringable;
 /**
  * @internal
  */
-final class UnitValue implements Stringable
+final readonly class UnitValue implements Stringable
 {
 
 	public function __construct(
-		public /* readonly */ float $value,
-		public /* readonly */ string $unit,
+		public float $value,
+		public string $unit,
 	)
 	{
 	}

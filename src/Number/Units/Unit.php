@@ -90,14 +90,14 @@ class Unit
 	 *
 	 * @var non-empty-array<string, int>
 	 */
-	protected array $allowedUnits;
+	protected readonly array $allowedUnits;
 
 
 	/**
 	 * @param array<string, int> $allowedUnits
 	 */
 	public function __construct(
-		private string $from = self::BASE,
+		private readonly string $from = self::BASE,
 		array $allowedUnits = [],
 	)
 	{

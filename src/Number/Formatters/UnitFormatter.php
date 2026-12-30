@@ -8,7 +8,7 @@ use h4kuna\Format\Utils\Space;
 /**
  * Adds a unit to a formatter which does not support units
  */
-final class UnitFormatter implements Formatter
+final readonly class UnitFormatter implements Formatter
 {
 
 	public function __construct(
