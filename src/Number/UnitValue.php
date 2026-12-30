@@ -2,6 +2,7 @@
 
 namespace h4kuna\Format\Number;
 
+use Override;
 use Stringable;
 
 /**
@@ -17,6 +18,7 @@ final readonly class UnitValue implements Stringable
 	{
 	}
 
+	#[Override]
 	public function __toString(): string
 	{
 		return $this->value . ' ' . $this->unit;

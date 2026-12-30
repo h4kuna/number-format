@@ -5,6 +5,7 @@ namespace h4kuna\Format\Date;
 use Closure;
 use h4kuna\DataType\Collection\LazyBuilder;
 use h4kuna\Format\Date\Formatters\DateTimeFormatter;
+use Override;
 
 /**
  * @extends LazyBuilder<Formatter>
@@ -12,6 +13,7 @@ use h4kuna\Format\Date\Formatters\DateTimeFormatter;
 class Formats extends LazyBuilder implements FormatsAccessor
 {
 
+	#[Override]
 	public function get(int|string $key): Formatter
 	{
 		return parent::get($key);
@@ -20,6 +22,7 @@ class Formats extends LazyBuilder implements FormatsAccessor
 	/**
 	 * @param Formatter|null $object
 	 */
+	#[Override]
 	protected function createDefaultCallback($object = null): Closure
 	{
 		if ($object !== null) {

@@ -6,6 +6,7 @@ use Closure;
 use h4kuna\DataType\Collection\LazyBuilder;
 use h4kuna\Format\Number\Formatters\NumberFormatter;
 use h4kuna\Format\Number\Formatters\UnitFormatter;
+use Override;
 
 /**
  * @extends LazyBuilder<NumberFormatter>
@@ -13,6 +14,7 @@ use h4kuna\Format\Number\Formatters\UnitFormatter;
 class Formats extends LazyBuilder implements FormatsAccessor
 {
 
+	#[Override]
 	public function get(int|string $key): Formatter
 	{
 		return parent::get($key);
@@ -21,6 +23,7 @@ class Formats extends LazyBuilder implements FormatsAccessor
 	/**
 	 * @param Formatter|null $object
 	 */
+	#[Override]
 	protected function createDefaultCallback($object = null): Closure
 	{
 		if ($object === null) {

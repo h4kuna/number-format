@@ -3,10 +3,12 @@
 namespace h4kuna\Format\Number\NativePhp;
 
 use NumberFormatter as PhpNumberFormatter;
+use Override;
 
 class NumberFormatter extends PhpNumberFormatter
 {
 
+	#[Override]
 	public function format(
 		float|int $num,
 		int $type = 0,

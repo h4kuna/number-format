@@ -8,11 +8,11 @@ final class Space
 {
 
 	/**
-	 * @var string utf-8 &nbsp;
+	 * utf-8 &nbsp;
 	 */
-	public const NBSP = "\xc2\xa0";
+	public const string NBSP = "\xc2\xa0";
 
-	public const AS_NULL = "\x00";
+	public const string AS_NULL = "\x00";
 
 
 	public static function nbsp(string $value): string

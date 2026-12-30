@@ -10,6 +10,7 @@ use h4kuna\Format\Date\Formatters\IntlDateFormatter;
 use h4kuna\Format\Utils\Space;
 use IntlDateFormatter as PhpIntlDateFormatter;
 use IntlGregorianCalendar;
+use Override;
 use PHPUnit\Framework\TestCase;
 use function setlocale;
 use const LC_TIME;
@@ -50,6 +51,7 @@ final class FormatsTest extends TestCase
 		self::assertSame(Space::nbsp('2. 1. 1986 0:00:00'), $formats->get('date')->format(new DateTime('1986-01-02', $timezone)));
 	}
 
+	#[Override]
 	protected function setUp(): void
 	{
 		setlocale(LC_TIME, 'cs_CZ.utf8');

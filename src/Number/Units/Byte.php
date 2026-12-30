@@ -2,12 +2,12 @@
 
 namespace h4kuna\Format\Number\Units;
 
-use function pow;
+use Override;
 
 class Byte extends Unit
 {
 
-	public const UNITS = [
+	public const array UNITS = [
 		Unit::BASE => 0,
 		Unit::KILO => 3,
 		Unit::MEGA => 6,
@@ -17,13 +17,14 @@ class Byte extends Unit
 	];
 
 
+	#[Override]
 	protected function convertUnit(
 		float $number,
 		int $indexFrom,
 		int $indexTo,
 	): float
 	{
-		return $number * pow(1024, ($indexFrom - $indexTo) / 3);
+		return $number * 1024 ** (($indexFrom - $indexTo) / 3);
 	}
 
 }

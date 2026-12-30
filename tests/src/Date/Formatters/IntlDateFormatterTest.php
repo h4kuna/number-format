@@ -7,6 +7,7 @@ use DateTimeInterface;
 use h4kuna\Format\Date\Formatters\IntlDateFormatter;
 use h4kuna\Format\Utils\Space;
 use IntlDateFormatter as PhpIntlDateFormatter;
+use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use function setlocale;
@@ -47,6 +48,7 @@ final class IntlDateFormatterTest extends TestCase
 		self::assertSame($expected, $intlDateFormatter->format($date));
 	}
 
+	#[Override]
 	protected function setUp(): void
 	{
 		setlocale(LC_TIME, 'cs_CZ.utf8');

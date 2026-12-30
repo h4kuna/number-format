@@ -5,6 +5,7 @@ namespace h4kuna\Format\Number\Formatters;
 use h4kuna\Format\Number\Formatter;
 use h4kuna\Format\Utils\Space;
 use NumberFormatter;
+use Override;
 use function assert;
 use function is_numeric;
 use function is_string;
@@ -28,6 +29,7 @@ final readonly class IntlNumberFormatter implements Formatter
 		$this->emptyValue = Space::nbsp($emptyValue);
 	}
 
+	#[Override]
 	public function __invoke(float|int|string|null $number): string
 	{
 		return $this->format($number);
@@ -45,6 +47,7 @@ final readonly class IntlNumberFormatter implements Formatter
 		);
 	}
 
+	#[Override]
 	public function format(string|int|float|null $number): string
 	{
 		if (is_numeric($number) === false || ($this->zeroIsEmpty && (float) $number === 0.0)) {

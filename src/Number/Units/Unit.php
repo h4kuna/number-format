@@ -5,7 +5,6 @@ namespace h4kuna\Format\Number\Units;
 use h4kuna\Format\Exceptions\InvalidArgumentException;
 use h4kuna\Format\Number\UnitValue;
 use function abs;
-use function pow;
 use function preg_match;
 use function sprintf;
 use function strtr;
@@ -16,61 +15,25 @@ class Unit
 	/**
 	 * @var array<string, string>
 	 */
-	private const REPLACE = [' ' => '', ',' => '.', '+' => ''];
+	private const array REPLACE = [' ' => '', ',' => '.', '+' => ''];
 
-	/**
-	 * @var string
-	 */
-	public const PETA = 'P';
-	/**
-	 * @var string
-	 */
-	public const TERA = 'T';
-	/**
-	 * @var string
-	 */
-	public const GIGA = 'G';
-	/**
-	 * @var string
-	 */
-	public const MEGA = 'M';
-	/**
-	 * @var string
-	 */
-	public const KILO = 'k';
-	/**
-	 * @var string
-	 */
-	public const BASE = '';
-	/**
-	 * @var string
-	 */
-	public const DECI = 'd';
-	/**
-	 * @var string
-	 */
-	public const CENTI = 'c';
-	/**
-	 * @var string
-	 */
-	public const MILI = 'm';
-	/**
-	 * @var string
-	 */
-	public const MICRO = 'µ';
-	/**
-	 * @var string
-	 */
-	public const NANO = 'n';
-	/**
-	 * @var string
-	 */
-	public const PICO = 'p';
+	public const string PETA = 'P';
+	public const string TERA = 'T';
+	public const string GIGA = 'G';
+	public const string MEGA = 'M';
+	public const string KILO = 'k';
+	public const string BASE = '';
+	public const string DECI = 'd';
+	public const string CENTI = 'c';
+	public const string MILI = 'm';
+	public const string MICRO = 'µ';
+	public const string NANO = 'n';
+	public const string PICO = 'p';
 
 	/**
 	 * @var non-empty-array<string, int>
 	 */
-	public const UNITS = [
+	public const array UNITS = [
 		self::PICO => -12,
 		self::NANO => -9,
 		self::MICRO => -6,
@@ -174,7 +137,7 @@ class Unit
 		int $indexTo,
 	): float
 	{
-		return $number * pow(10, $indexFrom - $indexTo);
+		return $number * 10 ** ($indexFrom - $indexTo);
 	}
 
 	private function autoConvert(

@@ -8,6 +8,7 @@ use h4kuna\Format\Number\NumberFormat;
 use h4kuna\Format\Number\Parameters\ZeroClear;
 use h4kuna\Format\Number\Round;
 use h4kuna\Format\Utils\Space;
+use Override;
 use function str_contains;
 
 /**
@@ -46,6 +47,7 @@ final readonly class NumberFormatter implements Formatter
 		$this->thousandsSeparator = $this->initThousandsSeparator($thousandsSeparator);
 	}
 
+	#[Override]
 	public function __invoke(float|int|string|null $number): string
 	{
 		return $this->format($number);
@@ -111,6 +113,7 @@ final readonly class NumberFormatter implements Formatter
 		);
 	}
 
+	#[Override]
 	public function format(string|int|float|null $number): string
 	{
 		return NumberFormat::unit(

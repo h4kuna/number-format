@@ -3,6 +3,7 @@
 namespace h4kuna\Format\Number\NativePhp;
 
 use h4kuna\Format\Utils\Percentage;
+use Override;
 
 final class NumberFormatterPercent extends NumberFormatter
 {
@@ -12,6 +13,7 @@ final class NumberFormatterPercent extends NumberFormatter
 		parent::__construct($locale, self::PERCENT);
 	}
 
+	#[Override]
 	public function format(
 		float|int $num,
 		int $type = 0,

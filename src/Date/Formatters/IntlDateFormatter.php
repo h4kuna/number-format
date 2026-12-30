@@ -6,6 +6,7 @@ use DateTimeInterface;
 use h4kuna\Format\Date\Formatter;
 use h4kuna\Format\Utils\Space;
 use IntlDateFormatter as PhpIntlDateFormatter;
+use Override;
 use function assert;
 use function is_string;
 
@@ -24,6 +25,7 @@ final readonly class IntlDateFormatter implements Formatter
 		$this->emptyValueSpace = $this->replaceSpaces($this->emptyValue);
 	}
 
+	#[Override]
 	public function __invoke(?DateTimeInterface $dateTime): string
 	{
 		return $this->format($dateTime);
@@ -46,6 +48,7 @@ final readonly class IntlDateFormatter implements Formatter
 		return new self($this->formatter, $nbsp ?? $this->nbsp, $emptyValue ?? $this->emptyValue);
 	}
 
+	#[Override]
 	public function format(?DateTimeInterface $dateTime): string
 	{
 		if ($dateTime === null) {

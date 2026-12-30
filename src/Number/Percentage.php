@@ -3,6 +3,7 @@
 namespace h4kuna\Format\Number;
 
 use h4kuna\Format\Utils\Percentage as UtilsPercentage;
+use Override;
 use Stringable;
 
 class Percentage implements Stringable
@@ -72,6 +73,7 @@ class Percentage implements Stringable
 		return $this->format->format($this->percentage);
 	}
 
+	#[Override]
 	public function __toString(): string
 	{
 		return $this->toString();

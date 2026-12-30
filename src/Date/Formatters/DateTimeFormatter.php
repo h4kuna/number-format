@@ -5,6 +5,7 @@ namespace h4kuna\Format\Date\Formatters;
 use DateTimeInterface;
 use h4kuna\Format\Date\Formatter;
 use h4kuna\Format\Utils\Space;
+use Override;
 
 final readonly class DateTimeFormatter implements Formatter
 {
@@ -24,6 +25,7 @@ final readonly class DateTimeFormatter implements Formatter
 		$this->formatSpace = $this->replaceSpaces($this->format);
 	}
 
+	#[Override]
 	public function __invoke(?DateTimeInterface $dateTime): string
 	{
 		return $this->format($dateTime);
@@ -46,6 +48,7 @@ final readonly class DateTimeFormatter implements Formatter
 		return new self($this->format, $nbsp ?? $this->nbsp, $emptyValue ?? $this->emptyValue);
 	}
 
+	#[Override]
 	public function format(?DateTimeInterface $dateTime): string
 	{
 		return $dateTime === null ? $this->emptyValueSpace : $dateTime->format($this->formatSpace);
