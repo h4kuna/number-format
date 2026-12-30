@@ -77,6 +77,23 @@ final class NumberFormatTest extends TestCase
 				],
 			],
 			[
+				Space::nbsp('25,00 Kč/100 g'),
+				[
+					'number' => 25,
+					'mask' => '1 ⎵',
+					'unit' => 'Kč/100 g',
+				],
+			],
+			[
+				'm 1: 25,00',
+				[
+					'number' => 25,
+					'mask' => '⎵: 1',
+					'nbsp' => false,
+					'unit' => 'm 1',
+				],
+			],
+			[
 				'-kg',
 				[
 					'number' => 0,

@@ -8,7 +8,7 @@ use function floor;
 use function is_numeric;
 use function number_format;
 use function rtrim;
-use function str_replace;
+use function strtr;
 
 /**
  * @phpstan-type TRoundCallback callable(float, int): float
@@ -31,6 +31,7 @@ final class NumberFormat
 		string $mask = '',
 		bool $showUnitIfEmpty = true,
 		?callable $roundCallback = null,
+		string $unit = '',
 	): string
 	{
 		$isNumeric = is_numeric($number);
@@ -56,6 +57,7 @@ final class NumberFormat
 			$nbsp,
 			$formatted,
 			$isZero && $showUnitIfEmpty === false ? '' : $mask,
+			$unit,
 		);
 	}
 
@@ -95,17 +97,20 @@ final class NumberFormat
 		bool $nbsp,
 		string $formattedNumber,
 		string $mask,
+		string $unit,
 	): string
 	{
-		if ($mask === '') {
-			return $nbsp === true
-				? Space::nbsp($formattedNumber)
-				: $formattedNumber;
+		$result = $formattedNumber;
+		if ($mask !== '') {
+			// must be done at once, the unit can contain number 1
+			$result = strtr($mask, ['1' => $formattedNumber, '⎵' => $unit]);
 		}
 
-		return $nbsp === true
-			? str_replace(['1', ' '], [$formattedNumber, Space::NBSP], $mask)
-			: str_replace('1', $formattedNumber, $mask);
+		if ($nbsp) {
+			return Space::nbsp($result);
+		}
+
+		return $result;
 	}
 
 }

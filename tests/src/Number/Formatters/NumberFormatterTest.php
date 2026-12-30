@@ -112,6 +112,16 @@ final class NumberFormatterTest extends TestCase
 				1000,
 			],
 			[
+				['unit' => 'Kč/100 g'],
+				Space::nbsp('25,00 Kč/100 g'),
+				25,
+			],
+			[
+				['unit' => 'm 1', 'mask' => '⎵: 1', 'nbsp' => false],
+				'm 1: 25,00',
+				25,
+			],
+			[
 				['round' => Round::BY_FLOOR],
 				Space::nbsp('1,00'),
 				1.005,

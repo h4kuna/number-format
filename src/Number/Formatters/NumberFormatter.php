@@ -9,7 +9,6 @@ use h4kuna\Format\Number\Round;
 use h4kuna\Format\Utils\Space;
 use function is_int;
 use function str_contains;
-use function strtr;
 
 /**
  * @phpstan-import-type TRoundCallback from NumberFormat
@@ -25,6 +24,8 @@ class NumberFormatter implements Formatter
 	public /* readonly */ string $thousandsSeparator;
 
 	private /* readonly */ string $maskReplaced;
+
+	private /* readonly */ string $unitReplaced;
 
 
 	/**
@@ -47,6 +48,7 @@ class NumberFormatter implements Formatter
 	{
 		$this->roundCallback = $this->initRoundCallback($round);
 		$this->maskReplaced = $this->initMaskReplaced();
+		$this->unitReplaced = $this->replaceSpaces($this->unit);
 		$this->thousandsSeparator = $this->initThousandsSeparator($thousandsSeparator);
 	}
 
@@ -73,14 +75,18 @@ class NumberFormatter implements Formatter
 	private function initMaskReplaced(): string
 	{
 		if ($this->unit !== '' && $this->mask !== '') {
-			$replace = ['⎵' => $this->unit];
-			if ($this->nbsp) {
-				$replace[' '] = Space::NBSP;
-			}
-
-			return strtr($this->mask, $replace);
+			return $this->replaceSpaces($this->mask);
 		}
 		return '';
+	}
+
+	private function replaceSpaces(string $value): string
+	{
+		if ($this->nbsp) {
+			return Space::nbsp($value);
+		}
+
+		return $value;
 	}
 
 	private function initThousandsSeparator(string $thousandsSeparator): string
@@ -137,6 +143,7 @@ class NumberFormatter implements Formatter
 			$this->maskReplaced,
 			$this->showUnitIfEmpty,
 			$this->roundCallback,
+			$this->unitReplaced,
 		);
 	}
 
