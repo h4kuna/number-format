@@ -1,5 +1,5 @@
 composer.lock
 /vendor/
-/**/output/
-/coverage.html
+/coverage/
+/coverage.xml
 /var/

@@ -5,26 +5,20 @@ namespace h4kuna\Format\Tests\Date\Formatters;
 use DateTime;
 use DateTimeInterface;
 use h4kuna\Format\Date\Formatters\IntlDateFormatter;
-use h4kuna\Format\Tests\TestCase;
 use h4kuna\Format\Utils\Space;
 use IntlDateFormatter as PhpIntlDateFormatter;
-use Tester\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 use function setlocale;
 use const LC_TIME;
 
-require __DIR__ . '/../../../bootstrap.php';
-
-/**
- * @testCase
- */
 final class IntlDateFormatterTest extends TestCase
 {
 
 	/**
 	 * @param array{nbsp: bool, emptyValue: string} $parameters
-	 *
-	 * @dataProvider provideFormat
 	 */
+	#[DataProvider('provideFormat')]
 	public function testFormat(
 		array $parameters,
 		string $expected,
@@ -34,14 +28,13 @@ final class IntlDateFormatterTest extends TestCase
 		$formatter = new PhpIntlDateFormatter('cs_CZ', PhpIntlDateFormatter::MEDIUM, PhpIntlDateFormatter::MEDIUM);
 
 		$intlDateFormatter = new IntlDateFormatter($formatter, ...$parameters);
-		Assert::same($expected, $intlDateFormatter->format($date));
+		self::assertSame($expected, $intlDateFormatter->format($date));
 	}
 
 	/**
 	 * @param array{nbsp: bool, emptyValue: string} $parameters
-	 *
-	 * @dataProvider provideFormat
 	 */
+	#[DataProvider('provideFormat')]
 	public function testModify(
 		array $parameters,
 		string $expected,
@@ -51,7 +44,7 @@ final class IntlDateFormatterTest extends TestCase
 		$formatter = new PhpIntlDateFormatter('cs_CZ', PhpIntlDateFormatter::MEDIUM, PhpIntlDateFormatter::MEDIUM);
 
 		$intlDateFormatter = (new IntlDateFormatter($formatter))->modify(...$parameters);
-		Assert::same($expected, $intlDateFormatter->format($date));
+		self::assertSame($expected, $intlDateFormatter->format($date));
 	}
 
 	protected function setUp(): void
@@ -62,7 +55,7 @@ final class IntlDateFormatterTest extends TestCase
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideFormat(): array
+	public static function provideFormat(): array
 	{
 		return [
 			[
@@ -94,5 +87,3 @@ final class IntlDateFormatterTest extends TestCase
 	}
 
 }
-
-(new IntlDateFormatterTest())->run();

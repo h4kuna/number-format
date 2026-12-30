@@ -2,16 +2,12 @@
 
 namespace h4kuna\Format\Tests\Number\Units;
 
+use Closure;
 use h4kuna\Format\Exceptions\InvalidArgumentException;
 use h4kuna\Format\Number\Units\Unit;
-use h4kuna\Format\Tests\TestCase;
-use Tester\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
-require __DIR__ . '/../../../bootstrap.php';
-
-/**
- * @testCase
- */
 final class UnitTest extends TestCase
 {
 
@@ -19,153 +15,172 @@ final class UnitTest extends TestCase
 	{
 		$unit = new Unit();
 		$unitValue = $unit->convert(1.0, $unit::BASE);
-		Assert::same(1.0, $unitValue->value);
-		Assert::same($unit::BASE, $unitValue->unit);
+		self::assertSame(1.0, $unitValue->value);
+		self::assertSame($unit::BASE, $unitValue->unit);
 
 		$unitValue = $unit->convert(100_000.0, $unit::KILO);
-		Assert::same(100.0, $unitValue->value);
-		Assert::same($unit::KILO, $unitValue->unit);
+		self::assertSame(100.0, $unitValue->value);
+		self::assertSame($unit::KILO, $unitValue->unit);
 
 		$unitValue = $unit->convert(1, $unit::MILI);
-		Assert::same(1000.0, $unitValue->value);
-		Assert::same($unit::MILI, $unitValue->unit);
+		self::assertSame(1000.0, $unitValue->value);
+		self::assertSame($unit::MILI, $unitValue->unit);
 
 		$unitValue = $unit->convert(0);
-		Assert::same(0.0, $unitValue->value);
-		Assert::same($unit::BASE, $unitValue->unit);
-		Assert::same(0.0, $unit->convert(0.0)->value);
+		self::assertSame(0.0, $unitValue->value);
+		self::assertSame($unit::BASE, $unitValue->unit);
+		self::assertSame(0.0, $unit->convert(0.0)->value);
 	}
 
 	public function testGetter(): void
 	{
 		$unit = new Unit();
-		Assert::same($unit::UNITS, $unit->getUnits());
-		Assert::same($unit::BASE, $unit->getFrom());
+		self::assertSame($unit::UNITS, $unit->getUnits());
+		self::assertSame($unit::BASE, $unit->getFrom());
 	}
 
-	public function testNotAllowedUnit(): void
+	/**
+	 * @param Closure(): object $callback
+	 */
+	#[DataProvider('provideNotAllowedUnit')]
+	public function testNotAllowedUnit(Closure $callback): void
 	{
-		$unit = new Unit();
-		Assert::exception(static fn () => $unit->convert(0, 'foo'), InvalidArgumentException::class);
+		$this->expectException(InvalidArgumentException::class);
+		$callback();
+	}
 
-		Assert::exception(static fn () => new Unit('foo'), InvalidArgumentException::class);
-		$unit = new Unit();
+	/**
+	 * @return array<string, array{Closure(): object}>
+	 */
+	public static function provideNotAllowedUnit(): array
+	{
+		$allowedUnits = [Unit::BASE => 0, Unit::KILO => 3];
 
-		Assert::exception(static fn () => $unit->convertFrom(0, null, 'foo'), InvalidArgumentException::class);
-
-		Assert::exception(static fn () => $unit->convertFrom(0, 'foo'), InvalidArgumentException::class);
+		return [
+			'constructor' => [static fn () => new Unit('foo')],
+			'convert to' => [static fn () => (new Unit())->convert(0, 'foo')],
+			'convertFrom to' => [static fn () => (new Unit())->convertFrom(0, null, 'foo')],
+			'convertFrom from' => [static fn () => (new Unit())->convertFrom(0, 'foo')],
+			'constructor, own units' => [static fn () => new Unit(Unit::MEGA, $allowedUnits)],
+			'convert to, own units' => [static fn () => (new Unit(Unit::BASE, $allowedUnits))->convert(1.0, Unit::MEGA)],
+		];
 	}
 
 	public function testAllowedUnits(): void
 	{
 		$allowedUnits = [Unit::BASE => 0, Unit::KILO => 3];
 		$unit = new Unit(Unit::BASE, $allowedUnits);
-		Assert::same($allowedUnits, $unit->getUnits());
+		self::assertSame($allowedUnits, $unit->getUnits());
 
 		$unitValue = $unit->convert(5_000_000.0);
-		Assert::same(5000.0, $unitValue->value);
-		Assert::same(Unit::KILO, $unitValue->unit);
-
-		Assert::exception(static fn () => $unit->convert(1.0, Unit::MEGA), InvalidArgumentException::class);
-		Assert::exception(static fn () => new Unit(Unit::MEGA, $allowedUnits), InvalidArgumentException::class);
+		self::assertSame(5000.0, $unitValue->value);
+		self::assertSame(Unit::KILO, $unitValue->unit);
 	}
 
 	public function testDiffBase(): void
 	{
 		$unit = new Unit(Unit::KILO);
 		$unitValue = $unit->convert(1, $unit::KILO);
-		Assert::same(1.0, $unitValue->value);
-		Assert::same($unit::KILO, $unitValue->unit);
+		self::assertSame(1.0, $unitValue->value);
+		self::assertSame($unit::KILO, $unitValue->unit);
 
 		$unitValue = $unit->convert(1, $unit::BASE);
-		Assert::same(1000.0, $unitValue->value);
-		Assert::same($unit::BASE, $unitValue->unit);
+		self::assertSame(1000.0, $unitValue->value);
+		self::assertSame($unit::BASE, $unitValue->unit);
 
 		$unitValue = $unit->convert(1, $unit::MEGA);
-		Assert::same(0.001, $unitValue->value);
-		Assert::same($unit::MEGA, $unitValue->unit);
-		Assert::same('0.001 M', (string) $unitValue);
+		self::assertSame(0.001, $unitValue->value);
+		self::assertSame($unit::MEGA, $unitValue->unit);
+		self::assertSame('0.001 M', (string) $unitValue);
 	}
 
 	public function testConvertAuto(): void
 	{
 		$unit = new Unit();
 		$unitValue = $unit->convert(10.0);
-		Assert::same(10.0, $unitValue->value);
-		Assert::same($unit::BASE, $unitValue->unit);
+		self::assertSame(10.0, $unitValue->value);
+		self::assertSame($unit::BASE, $unitValue->unit);
 
 		$unitValue = $unit->convert(100_000.0);
-		Assert::same(100.0, $unitValue->value);
-		Assert::same($unit::KILO, $unitValue->unit);
+		self::assertSame(100.0, $unitValue->value);
+		self::assertSame($unit::KILO, $unitValue->unit);
 
 		$unitValue = $unit->convert(1e18);
-		Assert::equal(1000.0, $unitValue->value);
-		Assert::same($unit::PETA, $unitValue->unit);
+		self::assertEqualsWithDelta(1000.0, $unitValue->value, 1e-9);
+		self::assertSame($unit::PETA, $unitValue->unit);
 
 		$unitValue = $unit->convert(1e-15);
-		Assert::equal(0.001, $unitValue->value);
-		Assert::same($unit::PICO, $unitValue->unit);
+		self::assertSame(0.001, $unitValue->value);
+		self::assertSame($unit::PICO, $unitValue->unit);
 	}
 
 	public function testConvertAutoNegative(): void
 	{
 		$unit = new Unit();
 		$unitValue = $unit->convert(-5000.0);
-		Assert::same(-5.0, $unitValue->value);
-		Assert::same($unit::KILO, $unitValue->unit);
+		self::assertSame(-5.0, $unitValue->value);
+		self::assertSame($unit::KILO, $unitValue->unit);
 
 		$unitValue = $unit->convert(-10.0);
-		Assert::same(-10.0, $unitValue->value);
-		Assert::same($unit::BASE, $unitValue->unit);
+		self::assertSame(-10.0, $unitValue->value);
+		self::assertSame($unit::BASE, $unitValue->unit);
 	}
 
 	public function testFromString(): void
 	{
 		$unit = new Unit();
 		$unitValue = $unit->fromString('128M');
-		Assert::same(128_000_000.0, $unitValue->value);
-		Assert::same($unit::BASE, $unitValue->unit);
+		self::assertSame(128_000_000.0, $unitValue->value);
+		self::assertSame($unit::BASE, $unitValue->unit);
 
 		$unitValue = $unit->fromString('+128M');
-		Assert::same(128_000_000.0, $unitValue->value);
+		self::assertSame(128_000_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString('-128M');
-		Assert::same(-128_000_000.0, $unitValue->value);
+		self::assertSame(-128_000_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString('128.M');
-		Assert::same(128_000_000.0, $unitValue->value);
+		self::assertSame(128_000_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString('128,M');
-		Assert::same(128_000_000.0, $unitValue->value);
+		self::assertSame(128_000_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString('128.12M');
-		Assert::same(128_120_000.0, $unitValue->value);
+		self::assertSame(128_120_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString('128,12M');
-		Assert::same(128_120_000.0, $unitValue->value);
+		self::assertSame(128_120_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString('0.12M');
-		Assert::same(120_000.0, $unitValue->value);
+		self::assertSame(120_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString(',12M');
-		Assert::same(120_000.0, $unitValue->value);
+		self::assertSame(120_000.0, $unitValue->value);
 
 		$unitValue = $unit->fromString('5µ', Unit::MICRO);
-		Assert::same(5.0, $unitValue->value);
-		Assert::same(Unit::MICRO, $unitValue->unit);
+		self::assertSame(5.0, $unitValue->value);
+		self::assertSame(Unit::MICRO, $unitValue->unit);
 
 		$unitValue = $unit->fromString('1 000 M');
-		Assert::same(1_000_000_000.0, $unitValue->value);
+		self::assertSame(1_000_000_000.0, $unitValue->value);
+	}
 
-		Assert::exception(static function () use ($unit): void {
-			$unit->fromString('M');
-		}, InvalidArgumentException::class);
+	#[DataProvider('provideFromStringInvalid')]
+	public function testFromStringInvalid(string $value): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+		(new Unit())->fromString($value);
+	}
 
-		Assert::exception(static function () use ($unit): void {
-			$unit->fromString('128');
-		}, InvalidArgumentException::class);
+	/**
+	 * @return list<array{string}>
+	 */
+	public static function provideFromStringInvalid(): array
+	{
+		return [
+			['M'],
+			['128'],
+		];
 	}
 
 }
-
-(new UnitTest())->run();

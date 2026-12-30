@@ -1,13 +1,24 @@
 <?php declare(strict_types = 1);
 
-namespace h4kuna\Format\Tests\Units;
+namespace h4kuna\Format\Tests\Number\Units;
 
 use h4kuna\Format\Number\Units\Byte;
-use Tester\Assert;
+use PHPUnit\Framework\TestCase;
 
-require __DIR__ . '/../../../bootstrap.php';
+final class ByteTest extends TestCase
+{
 
-$byte = new Byte();
-Assert::equal(1.0, $byte->convert(1024)->value);
-Assert::equal(1_073_741_824.0, $byte->convertFrom(1, $byte::GIGA, $byte::BASE)->value);
-Assert::equal(134_217_728.0, $byte->fromString('128M')->value);
+	public function testConvert(): void
+	{
+		$byte = new Byte();
+
+		self::assertSame(1.0, $byte->convert(1024)->value);
+		self::assertSame(1_073_741_824.0, $byte->convertFrom(1, Byte::GIGA, Byte::BASE)->value);
+	}
+
+	public function testFromString(): void
+	{
+		self::assertSame(134_217_728.0, (new Byte())->fromString('128M')->value);
+	}
+
+}

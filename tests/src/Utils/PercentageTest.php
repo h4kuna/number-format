@@ -2,31 +2,27 @@
 
 namespace h4kuna\Format\Tests\Utils;
 
-use h4kuna\Format\Tests\TestCase;
 use h4kuna\Format\Utils\Percentage;
-use Tester\Assert;
-
-require __DIR__ . '/../../bootstrap.php';
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
 final class PercentageTest extends TestCase
 {
 
-	/**
-	 * @dataProvider providePercentage
-	 */
+	#[DataProvider('providePercentage')]
 	public function testPercentage(
 		float $result,
 		float $part,
 		float $total,
 	): void
 	{
-		Assert::same($result, Percentage::calculate($part, $total));
+		self::assertSame($result, Percentage::calculate($part, $total));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function providePercentage(): array
+	public static function providePercentage(): array
 	{
 		return [
 			[0.0, 1.0, 0.0],
@@ -38,22 +34,20 @@ final class PercentageTest extends TestCase
 		];
 	}
 
-	/**
-	 * @dataProvider provideCalculateRemainder
-	 */
+	#[DataProvider('provideCalculateRemainder')]
 	public function testCalculateRemainder(
 		float $result,
 		float $part,
 		float $total,
 	): void
 	{
-		Assert::same($result, Percentage::calculateRemainder($part, $total));
+		self::assertSame($result, Percentage::calculateRemainder($part, $total));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideCalculateRemainder(): array
+	public static function provideCalculateRemainder(): array
 	{
 		return [
 			[100.0, 1.0, 0.0],
@@ -65,21 +59,19 @@ final class PercentageTest extends TestCase
 		];
 	}
 
-	/**
-	 * @dataProvider provideSmallRatio
-	 */
+	#[DataProvider('provideSmallRatio')]
 	public function testSmallRatio(
 		float $expected,
 		float $percentage,
 	): void
 	{
-		Assert::same($expected, Percentage::smallRatio($percentage));
+		self::assertSame($expected, Percentage::smallRatio($percentage));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideSmallRatio(): array
+	public static function provideSmallRatio(): array
 	{
 		return [
 			[0, 0],
@@ -88,21 +80,19 @@ final class PercentageTest extends TestCase
 		];
 	}
 
-	/**
-	 * @dataProvider provideRatio
-	 */
+	#[DataProvider('provideRatio')]
 	public function testRatio(
 		float $expected,
 		float $percentage,
 	): void
 	{
-		Assert::same($expected, Percentage::ratio($percentage));
+		self::assertSame($expected, Percentage::ratio($percentage));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideRatio(): array
+	public static function provideRatio(): array
 	{
 		return [
 			[1.2, 0.2],
@@ -111,22 +101,20 @@ final class PercentageTest extends TestCase
 		];
 	}
 
-	/**
-	 * @dataProvider provideDeduct
-	 */
+	#[DataProvider('provideDeduct')]
 	public function testDeduct(
 		float $expected,
 		float $percentage,
 		float $number,
 	): void
 	{
-		Assert::same($expected, Percentage::deduct($number, $percentage));
+		self::assertSame($expected, Percentage::deduct($number, $percentage));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideDeduct(): array
+	public static function provideDeduct(): array
 	{
 		return [
 			[80, 0.2, 100],
@@ -135,22 +123,20 @@ final class PercentageTest extends TestCase
 		];
 	}
 
-	/**
-	 * @dataProvider provideWithout
-	 */
+	#[DataProvider('provideWithout')]
 	public function testWithout(
 		float $expected,
 		float $ratio,
 		float $number,
 	): void
 	{
-		Assert::same($expected, Percentage::without($number, $ratio));
+		self::assertSame($expected, Percentage::without($number, $ratio));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideWithout(): array
+	public static function provideWithout(): array
 	{
 		return [
 			[100, 1.2, 120],
@@ -159,5 +145,3 @@ final class PercentageTest extends TestCase
 	}
 
 }
-
-(new PercentageTest())->run();

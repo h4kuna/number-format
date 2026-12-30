@@ -1,24 +1,39 @@
 <?php declare(strict_types = 1);
 
-namespace h4kuna\Format\Tests\Units;
+namespace h4kuna\Format\Tests\Number\Units;
 
 use h4kuna\Format\Number\Formatters\IntlNumberFormatter;
 use h4kuna\Format\Number\NativePhp\NumberFormatterFactory;
 use h4kuna\Format\Number\Units\Unit;
 use h4kuna\Format\Number\Units\UnitFormat;
 use h4kuna\Format\Utils\Space;
-use Tester\Assert;
+use PHPUnit\Framework\TestCase;
 
-require __DIR__ . '/../../../bootstrap.php';
+final class UnitFormatTest extends TestCase
+{
 
-$uf = new UnitFormat('g', new Unit());
+	public function testConvert(): void
+	{
+		$unitFormat = new UnitFormat('g', new Unit());
 
-Assert::same(Space::nbsp('968,88 Mg'), $uf->convert(968_884_224));
-Assert::same(Space::nbsp('1,02 kg'), $uf->convert(1024));
+		self::assertSame(Space::nbsp('968,88 Mg'), $unitFormat->convert(968_884_224));
+		self::assertSame(Space::nbsp('1,02 kg'), $unitFormat->convert(1024));
+	}
 
-Assert::same(Space::nbsp('30 000 000,00'), $uf->fromString('30M'));
+	public function testFromString(): void
+	{
+		$unitFormat = new UnitFormat('g', new Unit());
 
-$uf = new UnitFormat('g', new Unit(), new IntlNumberFormatter((new NumberFormatterFactory('cs_CZ'))->create()));
+		self::assertSame(Space::nbsp('30 000 000,00'), $unitFormat->fromString('30M'));
+	}
 
-Assert::same(Space::nbsp('1,024 kg'), $uf->convert(1024));
-Assert::same(Space::nbsp('30 000 000'), $uf->fromString('30M'));
+	public function testIntlFormatter(): void
+	{
+		$intlFormatter = new IntlNumberFormatter((new NumberFormatterFactory('cs_CZ'))->create());
+		$unitFormat = new UnitFormat('g', new Unit(), $intlFormatter);
+
+		self::assertSame(Space::nbsp('1,024 kg'), $unitFormat->convert(1024));
+		self::assertSame(Space::nbsp('30 000 000'), $unitFormat->fromString('30M'));
+	}
+
+}

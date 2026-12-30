@@ -1,17 +1,28 @@
 <?php declare(strict_types = 1);
 
-namespace h4kuna\Format\Tests\Units;
+namespace h4kuna\Format\Tests\Number\Units;
 
 use h4kuna\Format\Number\Formatters\NumberFormatter;
 use h4kuna\Format\Number\Units\ByteFormat;
 use h4kuna\Format\Utils\Space;
-use Tester\Assert;
+use PHPUnit\Framework\TestCase;
 
-require __DIR__ . '/../../../bootstrap.php';
+final class ByteFormatTest extends TestCase
+{
 
-$uf = new ByteFormat(new NumberFormatter(0));
+	public function testConvert(): void
+	{
+		$byteFormat = new ByteFormat(new NumberFormatter(0));
 
-Assert::same(Space::nbsp('924 MB'), $uf->convert(968_884_224));
-Assert::same(Space::nbsp('1 kB'), $uf->convert(1024));
+		self::assertSame(Space::nbsp('924 MB'), $byteFormat->convert(968_884_224));
+		self::assertSame(Space::nbsp('1 kB'), $byteFormat->convert(1024));
+	}
 
-Assert::same(Space::nbsp('31 457 280'), $uf->fromString('30M'));
+	public function testFromString(): void
+	{
+		$byteFormat = new ByteFormat(new NumberFormatter(0));
+
+		self::assertSame(Space::nbsp('31 457 280'), $byteFormat->fromString('30M'));
+	}
+
+}

@@ -5,23 +5,17 @@ namespace h4kuna\Format\Tests\Date\Formatters;
 use DateTime;
 use DateTimeInterface;
 use h4kuna\Format\Date\Formatters\DateTimeFormatter;
-use h4kuna\Format\Tests\TestCase;
 use h4kuna\Format\Utils\Space;
-use Tester\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
-require __DIR__ . '/../../../bootstrap.php';
-
-/**
- * @testCase
- */
 final class DateTimeFormatterTest extends TestCase
 {
 
 	/**
 	 * @param array{nbsp: bool, emptyValue: string} $parameters
-	 *
-	 * @dataProvider provideFormat
 	 */
+	#[DataProvider('provideFormat')]
 	public function testFormat(
 		array $parameters,
 		string $expected,
@@ -29,14 +23,13 @@ final class DateTimeFormatterTest extends TestCase
 	): void
 	{
 		$intlDateFormatter = new DateTimeFormatter('j. n. Y H:i:s', ...$parameters);
-		Assert::same($expected, $intlDateFormatter->format($date));
+		self::assertSame($expected, $intlDateFormatter->format($date));
 	}
 
 	/**
 	 * @param array{nbsp: bool, emptyValue: string} $parameters
-	 *
-	 * @dataProvider provideFormat
 	 */
+	#[DataProvider('provideFormat')]
 	public function testModify(
 		array $parameters,
 		string $expected,
@@ -44,13 +37,13 @@ final class DateTimeFormatterTest extends TestCase
 	): void
 	{
 		$dateFormatter = (new DateTimeFormatter('j. n. Y H:i:s'))->modify(...$parameters);
-		Assert::same($expected, $dateFormatter->format($date));
+		self::assertSame($expected, $dateFormatter->format($date));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideFormat(): array
+	public static function provideFormat(): array
 	{
 		return [
 			[
@@ -82,5 +75,3 @@ final class DateTimeFormatterTest extends TestCase
 	}
 
 }
-
-(new DateTimeFormatterTest())->run();

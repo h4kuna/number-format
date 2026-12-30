@@ -2,39 +2,57 @@
 
 namespace h4kuna\Format\Tests\Number;
 
+use h4kuna\DataType\Exceptions\LogicException;
 use h4kuna\Format\Number\Formats;
 use h4kuna\Format\Number\Formatters\NumberFormatter;
-use Tester\Assert;
-use Throwable;
+use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/../../bootstrap.php';
+final class FormatsTest extends TestCase
+{
 
-$formats = new Formats([
-	'EUR' => static fn (Formats $formats): NumberFormatter => new NumberFormatter(decimals: 0, nbsp: false, unit: '€'),
-	'GBP' => new NumberFormatter(nbsp: false, unit: '£', mask: '⎵ 1'),
-]);
+	public function testGet(): void
+	{
+		$formats = new Formats([
+			'EUR' => static fn (): NumberFormatter => new NumberFormatter(decimals: 0, nbsp: false, unit: '€'),
+			'GBP' => new NumberFormatter(nbsp: false, unit: '£', mask: '⎵ 1'),
+		]);
+		$formats->add('CZK', new NumberFormatter(decimals: 3, nbsp: false, unit: 'CZK'));
 
-$formats->add('CZK', new NumberFormatter(decimals: 3, nbsp: false, unit: 'CZK'));
-$formats->add('USD', static fn (Formats $formats,
-): NumberFormatter => $formats->getDefault()('USD', $formats, ['unit' => '$']));
+		self::assertSame('100,000 CZK', $formats->get('CZK')->format(100));
+		self::assertSame('5 €', $formats->get('EUR')->format(5));
+		self::assertSame('£ 5,00', $formats->get('GBP')->format(5));
+	}
 
-$formats->setDefault(static function (string|int $key, Formats $self, mixed $options) {
-	/** @var array{unit?: string, nbsp?: bool, decimals?: int}|null $options */
-	$options ??= [];
-	$options['unit'] = (string) ($options['unit'] ?? $key);
-	$options['nbsp'] ??= false;
-	$options['decimals'] ??= 0;
+	public function testDefaultCallback(): void
+	{
+		$formats = new Formats();
+		$formats->add('USD', static fn (Formats $formats) => $formats->getDefault()('USD', $formats, ['unit' => '$']));
+		$formats->setDefault(static function (string|int $key, Formats $self, mixed $options): NumberFormatter {
+			/** @var array{unit?: string}|null $options */
+			$options ??= [];
 
-	return new NumberFormatter(...$options);
-});
+			return new NumberFormatter(decimals: 0, nbsp: false, unit: $options['unit'] ?? (string) $key);
+		});
 
-Assert::exception(static function () use ($formats): void {
-	$formats->setDefault(static fn () => new NumberFormatter(nbsp: false));
-}, Throwable::class); // data-type v3 InvalidStateException, v4 LogicException
+		self::assertSame('100 UNKNOWN', $formats->get('UNKNOWN')->format(100));
+		self::assertSame('100 $', $formats->get('USD')->format(100));
+	}
 
-Assert::same('100 UNKNOWN', $formats->get('UNKNOWN')->format(100));
-Assert::same('100 $', $formats->get('USD')->format(100));
-Assert::same('100,000 CZK', $formats->get('CZK')->format(100));
-Assert::same('100 CZK', $formats->get('CZK')->modify(decimals: 0)->format(100));
-Assert::same('5 €', $formats->get('EUR')->format(5));
-Assert::same('£ 5,00', $formats->get('GBP')->format(5));
+	public function testDefaultFormatter(): void
+	{
+		$formats = new Formats();
+		$formats->setDefault(new NumberFormatter(decimals: 0, nbsp: false));
+
+		self::assertSame('100 kg', $formats->get('kg')->format(100));
+	}
+
+	public function testDefaultOnlyOnce(): void
+	{
+		$formats = new Formats();
+		$formats->setDefault(new NumberFormatter());
+
+		$this->expectException(LogicException::class);
+		$formats->setDefault(new NumberFormatter());
+	}
+
+}

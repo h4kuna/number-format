@@ -5,24 +5,18 @@ namespace h4kuna\Format\Tests\Number\Formatters;
 use h4kuna\Format\Number\Formatters\NumberFormatter;
 use h4kuna\Format\Number\Parameters\ZeroClear;
 use h4kuna\Format\Number\Round;
-use h4kuna\Format\Tests\TestCase;
 use h4kuna\Format\Utils\Space;
-use Tester\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 use function round;
 
-require_once __DIR__ . '/../../../bootstrap.php';
-
-/**
- * @testCase
- */
 final class NumberFormatterTest extends TestCase
 {
 
 	/**
 	 * @param array{decimals?: int} $parameters
-	 *
-	 * @dataProvider provideFormat
 	 */
+	#[DataProvider('provideFormat')]
 	public function testFormat(
 		array $parameters,
 		string $expected,
@@ -30,14 +24,13 @@ final class NumberFormatterTest extends TestCase
 	): void
 	{
 		$numberFormat = new NumberFormatter(...$parameters);
-		Assert::same($expected, $numberFormat->format($number));
+		self::assertSame($expected, $numberFormat->format($number));
 	}
 
 	/**
 	 * @param array{decimals?: int} $parameters
-	 *
-	 * @dataProvider provideFormat
 	 */
+	#[DataProvider('provideFormat')]
 	public function testModify(
 		array $parameters,
 		string $expected,
@@ -46,19 +39,19 @@ final class NumberFormatterTest extends TestCase
 	{
 		$nf = new NumberFormatter();
 		$numberFormat = $nf->modify(...$parameters);
-		Assert::same($expected, $numberFormat->format($number));
+		self::assertSame($expected, $numberFormat->format($number));
 	}
 
 	public function testRoundCallback(): void
 	{
 		$numberFormat = new NumberFormatter(round: static fn (float $number, int $precision) => round($number, $precision));
-		Assert::same('1,01', $numberFormat->format('1.005'));
+		self::assertSame('1,01', $numberFormat->format('1.005'));
 	}
 
 	/**
 	 * @return array<mixed>
 	 */
-	protected function provideFormat(): array
+	public static function provideFormat(): array
 	{
 		return [
 			[
@@ -155,5 +148,3 @@ final class NumberFormatterTest extends TestCase
 	}
 
 }
-
-(new NumberFormatterTest())->run();

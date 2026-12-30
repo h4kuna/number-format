@@ -3,33 +3,26 @@
 namespace h4kuna\Format\Tests\Number;
 
 use h4kuna\Format\Number\Round;
-use h4kuna\Format\Tests\TestCase;
-use Tester\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
-require __DIR__ . '/../../bootstrap.php';
-
-/**
- * @testCase
- */
 final class RoundTest extends TestCase
 {
 
-	/**
-	 * @dataProvider provideCeil
-	 */
+	#[DataProvider('provideCeil')]
 	public function testCeil(
 		float $expected,
 		float $number,
 		int $precision,
 	): void
 	{
-		Assert::same($expected, Round::create(Round::BY_CEIL)($number, $precision));
+		self::assertSame($expected, Round::create(Round::BY_CEIL)($number, $precision));
 	}
 
 	/**
 	 * @return list<array{float, float, int}>
 	 */
-	protected function provideCeil(): array
+	public static function provideCeil(): array
 	{
 		return [
 			[1.1, 1.1, 2],
@@ -46,22 +39,20 @@ final class RoundTest extends TestCase
 		];
 	}
 
-	/**
-	 * @dataProvider provideFloor
-	 */
+	#[DataProvider('provideFloor')]
 	public function testFloor(
 		float $expected,
 		float $number,
 		int $precision,
 	): void
 	{
-		Assert::same($expected, Round::create(Round::BY_FLOOR)($number, $precision));
+		self::assertSame($expected, Round::create(Round::BY_FLOOR)($number, $precision));
 	}
 
 	/**
 	 * @return list<array{float, float, int}>
 	 */
-	protected function provideFloor(): array
+	public static function provideFloor(): array
 	{
 		return [
 			[0.29, 0.29, 2],
@@ -77,5 +68,3 @@ final class RoundTest extends TestCase
 	}
 
 }
-
-(new RoundTest())->run();

@@ -6,21 +6,16 @@ use h4kuna\Format\Number\NumberFormat;
 use h4kuna\Format\Number\Parameters\ZeroClear;
 use h4kuna\Format\Number\Round;
 use h4kuna\Format\Utils\Space;
-use Tester\Assert;
-use Tester\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
-require __DIR__ . '/../../bootstrap.php';
-
-/**
- * @testCase
- */
 final class NumberFormatTest extends TestCase
 {
 
 	/**
 	 * @return array<int, array<int, array<int|string, bool|float|int|string|null>|string>>
 	 */
-	protected static function provideUnit(): array
+	public static function provideUnit(): array
 	{
 		return [
 			[
@@ -243,34 +238,32 @@ final class NumberFormatTest extends TestCase
 
 	/**
 	 * @param array<float> $input
-	 *
-	 * @dataProvider provideBase
 	 */
-	public function testNumber(
+	#[DataProvider('provideBase')]
+	public function testBase(
 		string $expected,
 		array $input,
 	): void
 	{
-		Assert::same($expected, NumberFormat::base(...$input));
+		self::assertSame($expected, NumberFormat::base(...$input));
 	}
 
 	/**
 	 * @param array<float|int|string|null> $input
-	 *
-	 * @dataProvider provideUnit
 	 */
+	#[DataProvider('provideUnit')]
 	public function testUnit(
 		string $expected,
 		array $input,
 	): void
 	{
-		Assert::same($expected, NumberFormat::unit(...$input));
+		self::assertSame($expected, NumberFormat::unit(...$input));
 	}
 
 	/**
 	 * @return array<int, array<mixed>>
 	 */
-	protected function provideBase(): array
+	public static function provideBase(): array
 	{
 		return [
 			[
@@ -333,5 +326,3 @@ final class NumberFormatTest extends TestCase
 	}
 
 }
-
-(new NumberFormatTest())->run();
