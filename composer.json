@@ -41,9 +41,6 @@
       "dealerdirect/phpcodesniffer-composer-installer": true
     }
   },
-  "suggest": {
-    "ext-intl": "If you want to use IntlDateFormatter or NumberFormatter."
-  },
   "scripts": {
     "cbf": "vendor/bin/phpcbf",
     "coverage": "vendor/bin/tester --coverage coverage.html --coverage-src src/ --colors 1 -s -C tests/src",
