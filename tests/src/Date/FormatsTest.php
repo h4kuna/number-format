@@ -31,6 +31,14 @@ final class FormatsTest extends TestCase
 		Assert::same(Space::nbsp('2. 1. 1986'), $formats->get('date')->format(new DateTime('1986-01-02')));
 	}
 
+	public function testDefaultFormatter(): void
+	{
+		$formats = new Formats();
+		$formats->setDefault(new DateTimeFormatter('j. n. Y'));
+
+		Assert::same(Space::nbsp('2. 1. 1986'), $formats->get('date')->format(new DateTime('1986-01-02')));
+	}
+
 	public function testUnknownFormat(): void
 	{
 		$formats = new Formats();

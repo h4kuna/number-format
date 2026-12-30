@@ -22,6 +22,10 @@ class Formats extends LazyBuilder implements FormatsAccessor
 	 */
 	protected function createDefaultCallback($object = null): Closure
 	{
+		if ($object !== null) {
+			return static fn (): Formatter => $object;
+		}
+
 		return static fn (): DateTimeFormatter => new DateTimeFormatter('Y-m-d H:i:s');
 	}
 
