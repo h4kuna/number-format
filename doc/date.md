@@ -1,6 +1,6 @@
 # Date
 
-Define your own formats for date and time. Both classes [IntlDateFormatter](../src/Date/Formatters/IntlDateFormatter.php) and [DateTimeFormatter](../src/Date/Formatters/DateTimeFormatter.php) implement the interface [Formatter](../src/Date/Formatter.php). Spaces are replaced by `&nbsp;` by default, disable it by the parameter `nbsp: false`. An unknown key in `Formats` falls back to the format `Y-m-d H:i:s`.
+Define your own formats for date and time. Both classes [IntlDateFormatter](../src/Date/Formatters/IntlDateFormatter.php) and [DateTimeFormatter](../src/Date/Formatters/DateTimeFormatter.php) implement the interface [Formatter](../src/Date/Formatter.php). Spaces are replaced by `&nbsp;` by default (`⎵` in the examples), disable it by the parameter `nbsp: false`. An unknown key in `Formats` falls back to the format `Y-m-d H:i:s`.
 
 #### Collection of dates
 
@@ -14,9 +14,9 @@ $formats = new Date\Formats([
 ]);
 
 $dateObject = new \DateTime('2023-06-13 12:30:40');
-$formats->get('date')->format($dateObject); // 13. 6. 2023
+$formats->get('date')->format($dateObject); // 13.⎵6.⎵2023
 $formats->get('time')->format($dateObject); // 12:30
-$formats->get('dateTime')->format($dateObject); // 13. 6. 2023 12:30
+$formats->get('dateTime')->format($dateObject); // 13.⎵6.⎵2023⎵12:30
 ```
 
 For better use, you can extend the class Formats and add your own methods.
@@ -37,7 +37,7 @@ $formats = new MyFormats([
 ]);
 
 $dateObject = new \DateTime('2023-06-13 12:30:40');
-$formats->date($dateObject); // 13. 6. 2023
+$formats->date($dateObject); // 13.⎵6.⎵2023
 ```
 
 ### IntlDateFormatter
@@ -55,7 +55,7 @@ $formats = new Date\Formats([
 ]);
 
 $date = new \DateTime('2023-06-13 12:30:40');
-$formats->get('date')->format($date); // 13. 6. 2023 12:30:40
+$formats->get('date')->format($date); // 13.⎵6.⎵2023⎵12:30:40
 ```
 
 ## Nette integration
