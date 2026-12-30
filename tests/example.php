@@ -4,6 +4,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use h4kuna\Format\Number\Formatters\IntlNumberFormatter;
 use h4kuna\Format\Number\Formatters\NumberFormatter;
+use h4kuna\Format\Number\NativePhp\NumberFormatterFactory;
 use h4kuna\Format\Number\Parameters\ZeroClear;
 use h4kuna\Format\Number\Percentage;
 use h4kuna\Format\Number\Round;
@@ -47,7 +48,7 @@ echo $format->modify(decimals: 0, round: Round::BY_CEIL)->format($number); // 1 
 echo $format->modify(decimals: 0, round: Round::BY_FLOOR)->format($number); // 1 234
 
 echo '-------' . PHP_EOL;
-$numberFormatter = new NumberFormatter('cs_CZ', NumberFormatter::DECIMAL);
+$numberFormatter = (new NumberFormatterFactory('cs_CZ'))->create();
 $format = new IntlNumberFormatter($numberFormatter);
 echo $format->format($number); // 1 234,456
 
