@@ -7,6 +7,7 @@ See how to [upgrade](./upgrade.md#from-v6-to-v7).
 - **BC break** `Round::create()` and `Round::RESET` removed
 - **BC break** parameter `round` accepts only `Round` or `Closure`, in `NumberFormat::unit()` and `NumberFormat::base()` it was renamed from `roundCallback`
 - **BC break** `NumberFormatter` is final and its property `roundCallback` was renamed to `round`
+- **BC break** `Percentage` is final
 - **BC break** all properties are readonly
 - **BC break** constants have types, a child of `Unit` must define `public const array UNITS`
 - **BC break** `UnitFormat::fromString()` returns the number with the symbol, `30M` is `31 457 280,00 B`

@@ -8,6 +8,7 @@
 - `NumberFormat::unit(roundCallback: ...)` -> `NumberFormat::unit(round: ...)`, same for `NumberFormat::base()`
 - `$formatter->roundCallback` -> `$formatter->round`
 - `NumberFormatter` is final, implement the interface [Formatter](./../src/Number/Formatter.php) instead of extending
+- `Percentage` is final, wrap it in your own class instead of extending
 - properties are readonly, use the method `modify()`
 - if you extend `Unit`, add the type to the constant, `public const array UNITS`
 - `UnitFormat::fromString()` adds the symbol to the result, use `Unit::fromString()` if you need only the number

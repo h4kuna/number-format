@@ -6,17 +6,17 @@ use h4kuna\Format\Utils\Percentage as UtilsPercentage;
 use Override;
 use Stringable;
 
-class Percentage implements Stringable
+final readonly class Percentage implements Stringable
 {
 
-	public readonly float $ratio;
+	public float $ratio;
 
-	public readonly float $smallRatio;
+	public float $smallRatio;
 
 
-	final public function __construct(
-		public readonly float $percentage,
-		public readonly ?Formatter $format = null,
+	public function __construct(
+		public float $percentage,
+		public ?Formatter $format = null,
 	)
 	{
 		$this->smallRatio = UtilsPercentage::smallRatio($this->percentage);
@@ -26,9 +26,9 @@ class Percentage implements Stringable
 	public function modify(
 		float $percentage,
 		?Formatter $format = null,
-	): static
+	): self
 	{
-		return new static($percentage, $format ?? $this->format);
+		return new self($percentage, $format ?? $this->format);
 	}
 
 	public function with(float $number): float
