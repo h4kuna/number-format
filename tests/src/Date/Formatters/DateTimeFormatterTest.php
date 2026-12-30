@@ -12,6 +12,13 @@ use PHPUnit\Framework\TestCase;
 final class DateTimeFormatterTest extends TestCase
 {
 
+	public function testInvoke(): void
+	{
+		$formatter = new DateTimeFormatter('j. n. Y', nbsp: false);
+
+		self::assertSame('2. 1. 1986', $formatter(new DateTime('1986-01-02')));
+	}
+
 	/**
 	 * @param array{nbsp: bool, emptyValue: string} $parameters
 	 */

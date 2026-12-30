@@ -16,6 +16,14 @@ use const LC_TIME;
 final class IntlDateFormatterTest extends TestCase
 {
 
+	public function testInvoke(): void
+	{
+		$intlFormatter = new PhpIntlDateFormatter('cs_CZ', PhpIntlDateFormatter::MEDIUM, PhpIntlDateFormatter::NONE);
+		$formatter = new IntlDateFormatter($intlFormatter, nbsp: false);
+
+		self::assertSame('2. 1. 1986', $formatter(new DateTime('1986-01-02')));
+	}
+
 	/**
 	 * @param array{nbsp: bool, emptyValue: string} $parameters
 	 */

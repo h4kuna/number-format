@@ -13,6 +13,13 @@ use function round;
 final class NumberFormatterTest extends TestCase
 {
 
+	public function testInvoke(): void
+	{
+		$formatter = new NumberFormatter(nbsp: false, unit: 'kg');
+
+		self::assertSame('1 000,50 kg', $formatter(1000.5));
+	}
+
 	/**
 	 * @param array{decimals?: int} $parameters
 	 */

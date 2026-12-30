@@ -11,6 +11,13 @@ use PHPUnit\Framework\TestCase;
 final class IntlNumberFormatterTest extends TestCase
 {
 
+	public function testInvoke(): void
+	{
+		$formatter = new IntlNumberFormatter(self::createNumberFormatter()->create());
+
+		self::assertSame(Space::nbsp('1 000,5'), $formatter(1000.5));
+	}
+
 	/**
 	 * @param array{emptyValue: string, zeroIsEmpty: bool} $parameters
 	 * @param string|int|float|null $number
