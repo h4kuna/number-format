@@ -22,7 +22,7 @@ class UnitFormat
 		} elseif ($formats instanceof Formatter) {
 			$formatter = $formats;
 			$formats = self::createFormats();
-			$formats->setDefault($formatter); // @phpstan-ignore-line
+			$formats->setDefault($formatter);
 		}
 		$this->formats = $formats;
 	}

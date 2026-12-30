@@ -4,7 +4,10 @@ namespace h4kuna\Format\Tests\Number;
 
 use h4kuna\DataType\Exceptions\LogicException;
 use h4kuna\Format\Number\Formats;
+use h4kuna\Format\Number\Formatters\IntlNumberFormatter;
 use h4kuna\Format\Number\Formatters\NumberFormatter;
+use h4kuna\Format\Number\NativePhp\NumberFormatterFactory;
+use h4kuna\Format\Utils\Space;
 use PHPUnit\Framework\TestCase;
 
 final class FormatsTest extends TestCase
@@ -44,6 +47,15 @@ final class FormatsTest extends TestCase
 		$formats->setDefault(new NumberFormatter(decimals: 0, nbsp: false));
 
 		self::assertSame('100 kg', $formats->get('kg')->format(100));
+	}
+
+	public function testDefaultIntlFormatter(): void
+	{
+		$formats = new Formats();
+		$formats->setDefault(new IntlNumberFormatter((new NumberFormatterFactory('cs_CZ'))->create()));
+
+		self::assertSame(Space::nbsp('1 000,5 kg'), $formats->get('kg')->format(1000.5));
+		self::assertSame(Space::nbsp('1 000,5'), $formats->get('')->format(1000.5));
 	}
 
 	public function testDefaultOnlyOnce(): void

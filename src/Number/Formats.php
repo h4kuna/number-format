@@ -9,7 +9,7 @@ use h4kuna\Format\Number\Formatters\UnitFormatter;
 use Override;
 
 /**
- * @extends LazyBuilder<NumberFormatter>
+ * @extends LazyBuilder<Formatter>
  */
 class Formats extends LazyBuilder implements FormatsAccessor
 {
@@ -34,7 +34,7 @@ class Formats extends LazyBuilder implements FormatsAccessor
 			return static fn (string|int $key): Formatter => $object->modify(unit: (string) $key);
 		}
 
-		return static fn (string|int $key): Formatter => new UnitFormatter($object, (string) $key); // @phpstan-ignore return.type (the generic type stays NumberFormatter for back compatibility)
+		return static fn (string|int $key): Formatter => new UnitFormatter($object, (string) $key);
 	}
 
 }
